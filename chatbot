@@ -28,7 +28,7 @@ while run:
         task = input('Введите название задачи: ')
         if date in tasks_1:
             #дата есть в слова, добавляем в список задачу
-            tasks_1[date].append(tasks_1)
+            tasks_1[date].append(task)
         else:
             # даты в словаре нет, создаём запись с ключом date
             tasks_1[date] = []
