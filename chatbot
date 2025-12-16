@@ -1,0 +1,43 @@
+HELP = """
+help - напечатать справку по программе:
+add - добавить задачу в список (название задачи запрашиваем у пользователя).
+show - напечатать все добавленные задачи.
+exit - программа завершает свою работу
+"""
+
+tasks_1 = {
+
+}
+
+run = True
+
+
+while run:
+    command = input("Введите команду:")
+    if command == 'help':
+        print(HELP)
+    elif command == 'show':
+        date = input('Введите дату для просмотра задач: ')
+        if date in tasks_1:
+            for task in tasks_1[date]:
+                print('- ', task)
+        else:
+            print('Такой даты нет')
+    elif command == 'add':
+        date = input('Введите дату: ')
+        task = input('Введите название задачи: ')
+        if date in tasks_1:
+            #дата есть в слова, добавляем в список задачу
+            tasks_1[date].append(tasks_1)
+        else:
+            # даты в словаре нет, создаём запись с ключом date
+            tasks_1[date] = []
+            tasks_1[date].append(task)
+        print('Задача ', task, 'добавлена на дату', date, '!')
+
+    elif command == 'exit':
+        print("Спасибо за использование! До свидания!")
+        break
+    else:
+        print('Неизвестная команда')
+
